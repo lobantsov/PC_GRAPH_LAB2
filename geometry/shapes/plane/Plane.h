@@ -3,7 +3,7 @@
 
 #include <functional>
 
-#include "Shape.h"
+#include "../Shape.h"
 
 class Plane : public Shape {
 public:
