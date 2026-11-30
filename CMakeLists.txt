@@ -7,6 +7,17 @@ list(APPEND CMAKE_PREFIX_PATH "C:/glfw")
 find_package(glfw3 CONFIG REQUIRED)
 find_package(OpenGL REQUIRED)
 
-add_executable(Lab2 main.cpp glad.c)
+include(FetchContent)
+FetchContent_Declare(
+        glm
+        GIT_REPOSITORY https://github.com/g-truc/glm.git
+        GIT_TAG 1.0.1
+)
+FetchContent_MakeAvailable(glm)
+
+add_executable(Lab2 main.cpp glad.c
+        Core/Application.h
+        Core/Application.cpp
+        Core/Input.cpp)
 target_include_directories(Lab2 PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
-target_link_libraries(Lab2 PRIVATE glfw OpenGL::GL)
+target_link_libraries(Lab2 PRIVATE glfw OpenGL::GL glm::glm)
