@@ -28,6 +28,14 @@ add_executable(Lab2
         render/camera/Camera.cpp
         geometry/Mesh.h
         geometry/Mesh.cpp
+        geometry/shapes/Shape.cpp
+        geometry/shapes/Shape.h
+        geometry/shapes/plane/Plane.cpp
+        geometry/shapes/plane/Plane.h
+        geometry/shapes/sphere/Sphere.cpp
+        geometry/shapes/sphere/Sphere.h
+        geometry/shapes/dodecahedron/Dodecahedron.cpp
+        geometry/shapes/dodecahedron/Dodecahedron.h
 )
 
 target_include_directories(Lab2 PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
