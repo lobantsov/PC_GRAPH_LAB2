@@ -2,10 +2,18 @@
 
 #include <cmath>
 
-#include <glad/glad.h>
-#include <GL/glu.h>
+extern "C" void gluLookAt(double eyeX, double eyeY, double eyeZ,
+                          double centerX, double centerY, double centerZ,
+                          double upX, double upY, double upZ);
+
 
 Camera::Camera(float radius) : radius_(radius) {
+}
+
+void Camera::update(float dt, bool left, bool right, bool up, bool down) {
+    float yaw = (right ? 1.0f : 0.0f) - (left ? 1.0f : 0.0f);
+    float pitch = (up ? 1.0f : 0.0f) - (down ? 1.0f : 0.0f);
+    updateAnalog(dt, yaw, pitch);
 }
 
 void Camera::updateAnalog(float dt, float yawInput, float pitchInput) {

@@ -7,6 +7,8 @@ public:
 
     void updateAnalog(float dt, float yawInput, float pitchInput);
 
+    void update(float dt, bool left, bool right, bool up, bool down);
+
     void apply() const;
 
 private:

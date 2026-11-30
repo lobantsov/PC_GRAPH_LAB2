@@ -15,13 +15,20 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(glm)
 
-add_executable(Lab2 main.cpp glad.c
+add_executable(Lab2
+        main.cpp
+        glad.c
         Core/Application.h
         Core/Application.cpp
+        Core/Input.h
         Core/Input.cpp
-        render/projection/Projection.cpp
         render/projection/Projection.h
+        render/projection/Projection.cpp
+        render/camera/Camera.h
         render/camera/Camera.cpp
-        render/camera/Camera.h)
+        geometry/Mesh.h
+        geometry/Mesh.cpp
+)
+
 target_include_directories(Lab2 PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
-target_link_libraries(Lab2 PRIVATE glfw OpenGL::GL glm::glm)
+target_link_libraries(Lab2 PRIVATE glfw OpenGL::GL glu32 glm::glm)

@@ -1,5 +1,6 @@
 #include "Input.h"
 
+#include <cmath>
 #include <GLFW/glfw3.h>
 
 namespace {
