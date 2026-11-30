@@ -3,7 +3,7 @@
 
 #include <vector>
 
-#include "Shape.h"
+#include "../Shape.h"
 
 class Dodecahedron : public Shape {
 public:
