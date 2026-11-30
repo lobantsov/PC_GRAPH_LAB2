@@ -25,6 +25,13 @@ void Camera::updateAnalog(float dt, float yawInput, float pitchInput) {
     if (pitch_ < -limit) pitch_ = -limit;
 }
 
+void Camera::zoom(float dt, float input) {
+    radius_ -= input * zoomSpeed_ * dt;
+
+    if (radius_ < minRadius_) radius_ = minRadius_;
+    if (radius_ > maxRadius_) radius_ = maxRadius_;
+}
+
 void Camera::apply() const {
     float eyeX = radius_ * std::cos(pitch_) * std::sin(yaw_);
     float eyeY = radius_ * std::sin(pitch_);
