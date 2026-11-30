@@ -18,6 +18,10 @@ FetchContent_MakeAvailable(glm)
 add_executable(Lab2 main.cpp glad.c
         Core/Application.h
         Core/Application.cpp
-        Core/Input.cpp)
+        Core/Input.cpp
+        render/projection/Projection.cpp
+        render/projection/Projection.h
+        render/camera/Camera.cpp
+        render/camera/Camera.h)
 target_include_directories(Lab2 PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_link_libraries(Lab2 PRIVATE glfw OpenGL::GL glm::glm)
